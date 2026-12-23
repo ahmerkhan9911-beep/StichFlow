@@ -1,4 +1,4 @@
-```javascript
+
 // Calls FASM to assemble genuine 16-bit 8086 .asm source
 // into real .COM binary machine code bytes.
 
@@ -59,10 +59,10 @@ function assembleSource(asmSource, jobName = 'program') {
   ensureBuildDir();
 
   const safeName = jobName.replace(/[^a-zA-Z0-9_-]/g, '_');
-  const unique = `${safeName}_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+  const unique = safeName + '_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
 
-  const asmFile = path.join(BUILD_DIR, `${unique}.asm`);
-  const comFile = path.join(BUILD_DIR, `${unique}.com`);
+  const asmFile = path.join(BUILD_DIR, unique + '.asm');
+const comFile = path.join(BUILD_DIR, unique + '.com');
 
   // Remove EMU8086 IDE preprocessor directive before assembling.
   const fasmReadySource = asmSource.replace(/^\s*#fasm#\s*\r?\n/i, '');
@@ -94,7 +94,7 @@ function assembleSource(asmSource, jobName = 'program') {
       err.message,
     ].filter(Boolean).join('\n').trim();
 
-    throw new Error(`FASM assembly failed for ${jobName}: ${details}`);
+    throw new Error('FASM assembly failed for ' + jobName + ': ' + details);
   } finally {
     try {
       if (fs.existsSync(asmFile)) fs.unlinkSync(asmFile);
@@ -107,4 +107,3 @@ function assembleSource(asmSource, jobName = 'program') {
 }
 
 module.exports = { assembleSource, findFasm };
-```
