@@ -1,4 +1,5 @@
 // StitchFlow Pro - Express REST API Server with Genuine 8086 Assembly Execution Engine
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const apiRoutes = require('./routes/api');
@@ -23,6 +24,13 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api', apiRoutes);
+// Serve React frontend
+app.use(express.static(path.join(__dirname, 'public')));
+
+// React Router fallback
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 // 404 handler
 app.use((req, res) => {
