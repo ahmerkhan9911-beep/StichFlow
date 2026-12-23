@@ -16,11 +16,7 @@ app.use(express.json({ limit: '5mb' }));
 readDb();
 
 app.get('/', (req, res) => {
-  res.json({
-    name: 'StitchFlow Pro 8086 Assembly Backend',
-    docs: '/api/health',
-    engine: getEngineStatus(),
-  });
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 app.use('/api', apiRoutes);
