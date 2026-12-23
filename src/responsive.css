@@ -1,0 +1,22 @@
+@media (max-width:991.98px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.open{transform:none}
+ .sidebar-backdrop.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1030}
+ .app-main{margin-left:0}
+ .content{padding:1rem}
+ .topbar{padding:.7rem 1rem}
+}
+@media (max-width:767.98px){
+ .auth-wrap{flex-direction:column}
+ .auth-brand{padding:2rem}.auth-brand h1{font-size:1.8rem}.auth-points{display:none}
+ .stage span{font-size:.62rem}.stage .dot{width:28px;height:28px}.stage-timeline::before{top:13px}
+ .filter-bar .form-control,.filter-bar .form-select{max-width:100%}
+ .invoice{padding:1.2rem}
+}
+@media print{
+ .sidebar,.topbar,.app-footer,.no-print,.sidebar-backdrop{display:none!important}
+ .app-main{margin:0}.content{padding:0}
+ body{background:#fff}
+ .card,.invoice{box-shadow:none!important}
+ .tab-pane{display:block!important;opacity:1!important}
+}

@@ -1,0 +1,14 @@
+{
+  "name": "stitchflow-pro-backend",
+  "version": "1.0.0",
+  "description": "8086 Assembly + Node.js/Express backend for StitchFlow Pro (COAL Project)",
+  "main": "server.js",
+  "scripts": {
+     "start": "node hostinger.js",
+    "test:asm": "node tests/test_asm.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
