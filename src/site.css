@@ -61,6 +61,10 @@ a{color:var(--navy)}
 .st-pending{background:#eceff5;color:#5a6478}.st-confirmed{background:#e1ecff;color:#2a5bd7}.st-cutting{background:#fff0d9;color:#b36b00}
 .st-stitching{background:#efe3ff;color:#7a3fc4}.st-fitting{background:#d9f3f5;color:#117a85}.st-alteration{background:#ffe3e3;color:#c23b3b}
 .st-ready{background:#dcf5e4;color:#1d8a46}.st-delivered{background:#18243A;color:#fff}
+.st-approved{background:#e1ecff;color:#2a5bd7}.st-rejected{background:#ffe3e3;color:#c23b3b}
+.st-assigned{background:#e7e9fc;color:#3d44b5}.st-measurementsreview{background:#fff8d6;color:#916800}
+.st-qualitycheck{background:#d9f3f5;color:#117a85}.st-readyfordelivery{background:#dcf5e4;color:#1d8a46}
+.st-verified{background:#dcf5e4;color:#1d8a46}.st-clarificationrequested{background:#ffe3e3;color:#c23b3b}
 .st-reported{background:#ffe3e3;color:#c23b3b}.st-inprogress{background:#fff0d9;color:#b36b00}.st-completed{background:#dcf5e4;color:#1d8a46}
 .confirm-icon{width:64px;height:64px;border-radius:50%;background:#fff0d9;color:#b36b00;display:grid;place-items:center;font-size:1.8rem;margin:auto}
 .modal-content{border:0;border-radius:var(--radius)}

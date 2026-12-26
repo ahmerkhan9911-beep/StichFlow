@@ -1,4 +1,4 @@
-const { readDb } = require('../services/dataStore');
+const { readDb, findById } = require('../services/dataStore');
 const { getEngineStatus } = require('../emulator/runner');
 const {
   calcOrder,
@@ -12,7 +12,8 @@ const {
 function health(req, res) {
   res.json({
     status: 'ok',
-    service: 'StitchFlow Pro 8086 Assembly Backend',
+    service: 'StitchFlow Pro JSON + 8086 Assembly Backend',
+    database: 'backend/data/db.json',
     engine: getEngineStatus(),
     timestamp: new Date().toISOString(),
   });
@@ -21,20 +22,33 @@ function health(req, res) {
 function dashboard(req, res) {
   try {
     const db = readDb();
-    const summary = calcReports(db);
-    const production = calcProduction(db.orders);
-    res.json({ summary, production });
+    const isCust = req.user.role === 'Customer';
+    const isTailor = req.user.role === 'Tailor';
+    const orders = isCust
+      ? db.orders.filter((o) => Number(o.customerId) === Number(req.user.customerId))
+      : isTailor
+        ? db.orders.filter((o) => Number(o.assignedTailorId) === Number(req.user.tailorId))
+        : db.orders;
+    const payments = isTailor
+      ? []
+      : isCust
+        ? db.payments.filter((p) => Number(p.customerId) === Number(req.user.customerId))
+        : db.payments;
+    const customersCount = req.user.role === 'Admin' ? db.customers.length : 0;
+
+    const summary = calcReports({ orders, payments, customersCount });
+    const production = calcProduction(orders);
+    return res.json({ summary, production });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    return res.status(500).json({ error: err.message });
   }
 }
 
 function orderCalculate(req, res) {
   try {
-    const result = calcOrder(req.body || {});
-    res.json(result);
+    return res.json(calcOrder(req.body || {}));
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    return res.status(500).json({ error: err.message });
   }
 }
 
@@ -45,15 +59,17 @@ function paymentCalculate(req, res) {
     let existing = existingPayments;
     if (orderId) {
       const db = readDb();
-      const order = db.orders.find((o) => o.id === Number(orderId));
+      const order = findById(db.orders, orderId);
       if (!order) return res.status(404).json({ error: 'Order not found.' });
+      if (req.user.role === 'Customer' && Number(order.customerId) !== Number(req.user.customerId)) {
+        return res.status(403).json({ error: 'Access denied.' });
+      }
       total = order.totalAmount;
-      existing = db.payments.filter((p) => p.orderId === order.id).map((p) => p.amount);
+      existing = db.payments.filter((p) => Number(p.orderId) === Number(order.id)).map((p) => p.amount);
     }
-    const result = calcPayment({ totalAmount: total, existingPayments: existing || [], newAmount });
-    res.json(result);
+    return res.json(calcPayment({ totalAmount: total, existingPayments: existing || [], newAmount }));
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    return res.status(500).json({ error: err.message });
   }
 }
 
@@ -64,32 +80,35 @@ function measurementCompare(req, res) {
     let toObj = to;
     if (fromId && toId) {
       const db = readDb();
-      fromObj = db.measurements.find((m) => m.id === Number(fromId));
-      toObj = db.measurements.find((m) => m.id === Number(toId));
-      if (!fromObj || !toObj) return res.status(404).json({ error: 'Measurement version not found.' });
+      const a = findById(db.measurements, fromId);
+      const b = findById(db.measurements, toId);
+      if (!a || !b) return res.status(404).json({ error: 'Measurement version not found.' });
+      fromObj = a;
+      toObj = b;
     }
-    const result = compareMeasurements(fromObj || {}, toObj || {});
-    res.json(result);
+    return res.json(compareMeasurements(fromObj || {}, toObj || {}));
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    return res.status(500).json({ error: err.message });
   }
 }
 
 function productionSummary(req, res) {
   try {
     const db = readDb();
-    res.json(calcProduction(db.orders));
+    const orders = req.user.role === 'Tailor'
+      ? db.orders.filter((o) => Number(o.assignedTailorId) === Number(req.user.tailorId))
+      : db.orders;
+    return res.json(calcProduction(orders));
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    return res.status(500).json({ error: err.message });
   }
 }
 
 function demoModule(req, res) {
   try {
-    const result = runDemoModule(req.params.module, req.body || {});
-    res.json(result);
+    return res.json(runDemoModule(req.params.module, req.body || {}));
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    return res.status(400).json({ error: err.message });
   }
 }
 

@@ -97,7 +97,9 @@ function calcProduction(orders = []) {
     totalOrders: Number(run.values.totalOrders ?? 0),
     cuttingQueue: Number(run.values.cuttingQueue ?? 0),
     stitchingQueue: Number(run.values.stitchingQueue ?? 0),
+    fittingQueue: Number(run.values.fittingQueue ?? 0),
     wipCount: Number(run.values.wipCount ?? 0),
+    readyCount: Number(run.values.readyCount ?? 0),
     completedWork: Number(run.values.completedWork ?? 0),
     deliveredCount: Number(run.values.deliveredCount ?? 0),
     pendingOrders: Number(run.values.pendingOrders ?? 0),
@@ -118,7 +120,7 @@ function calcReports(db) {
 
   const run = runAssemblyFile('reports.asm', {
     TODAY_DAY: dateToDay16(today()),
-    CUST_COUNT: (db.customers || []).length,
+    CUST_COUNT: db.customersCount !== undefined ? db.customersCount : (db.customers || []).length,
     ORD_COUNT: orders.length,
     PAY_COUNT: payments.length,
     ORD_LO_LIST: toWordList(ordLo),

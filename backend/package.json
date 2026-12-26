@@ -4,11 +4,16 @@
   "description": "8086 Assembly + Node.js/Express backend for StitchFlow Pro (COAL Project)",
   "main": "server.js",
   "scripts": {
-     "start": "node hostinger.js",
-    "test:asm": "node tests/test_asm.js"
+    "start": "node server.js",
+    "seed": "node utils/seed.js",
+    "seed:force": "node utils/seed.js --force",
+    "test:asm": "node tests/test_asm.js",
+    "test:full": "node tests/test_full.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
-    "express": "^4.21.2"
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "express-validator": "^7.3.2"
   }
 }

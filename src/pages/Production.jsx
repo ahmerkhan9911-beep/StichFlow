@@ -1,17 +1,17 @@
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useStore } from '../store';
-import { TAILORS } from '../data/sampleData';
-import { DueBadge, OrderTimeline, StatCard, StatusBadge, useConfirm, useFlash, useTitle } from '../components/common';
-import { dayMonth, fmtDate } from '../utils';
+import { ErrorAlert, Loading, OrderTimeline, StatCard, StatusBadge, useFlash, useTitle } from '../components/common';
+import { dayMonth, fmtDate, TAILOR_NEXT, today } from '../utils';
 
-const NEXT = { Pending: 'Confirmed', Confirmed: 'Cutting', Cutting: 'Stitching', Stitching: 'Fitting', Fitting: 'Ready', Alteration: 'Ready', Ready: 'Delivered' };
-const byDeadline = (a, b) => a.deliveryDate.localeCompare(b.deliveryDate);
-
-function Tabs() {
+function Tabs({ role }) {
   const path = useLocation().pathname.toLowerCase();
+  const tabs = role === 'Admin'
+    ? [['/Production', 'Overview'], ['/Production/Assignment', 'Tailor Assignment'], ['/Production/Status', 'Status Queue']]
+    : [['/Production', 'Overview'], ['/Production/Status', 'Order Status']];
   return (
     <ul className="nav nav-pills report-tabs mb-3 no-print">
-      {[['/Production', 'Overview'], ['/Production/Cutting', 'Cutting Queue'], ['/Production/Stitching', 'Stitching Queue']].map(([to, text]) => (
+      {tabs.map(([to, text]) => (
         <li key={to} className="nav-item"><Link className={`nav-link${path === to.toLowerCase() ? ' active' : ''}`} to={to}>{text}</Link></li>
       ))}
     </ul>
@@ -20,23 +20,33 @@ function Tabs() {
 
 export function ProductionOverview() {
   useTitle('Production');
-  const { db, asmProduction, customerName, isOverdue } = useStore();
-  const all = db.orders;
-  const cutting = all.filter((o) => ['Confirmed', 'Cutting'].includes(o.status));
-  const stitching = all.filter((o) => o.status === 'Stitching');
-  const wip = all.filter((o) => ['Cutting', 'Stitching', 'Fitting', 'Alteration'].includes(o.status)).sort(byDeadline);
-  const done = all.filter((o) => ['Ready', 'Delivered'].includes(o.status));
+  const { api, user } = useStore();
+  const [data, setData] = useState(null);
+  const [err, setErr] = useState('');
+
+  useEffect(() => {
+    api.productionSummary().then(setData).catch((e) => setErr(e.message));
+  }, [api]);
+
+  if (err) return <ErrorAlert error={err} />;
+  if (!data) return <Loading text="Calculating production metrics in 8086 Assembly..." />;
+
+  const { production, orders } = data;
+  const wip = orders.filter((o) => ['Cutting', 'Stitching', 'Fitting', 'Quality Check'].includes(o.status));
+  const done = orders.filter((o) => ['Ready for Delivery', 'Delivered', 'Completed'].includes(o.status));
   const stats = [
-    ['bi-scissors', asmProduction?.cuttingQueue ?? cutting.length, 'Cutting Queue'],
-    ['bi-vector-pen', asmProduction?.stitchingQueue ?? stitching.length, 'Stitching Queue'],
-    ['bi-gear', asmProduction?.wipCount ?? wip.length, 'Work in Progress'],
-    ['bi-check2-all', asmProduction?.completedWork ?? done.length, 'Completed Work'],
+    ['bi-scissors', production.cuttingQueue, 'Cutting Queue'],
+    ['bi-vector-pen', production.stitchingQueue, 'Stitching Queue'],
+    ['bi-gear', production.wipCount, 'Work in Progress'],
+    ['bi-check2-all', production.completedWork, `Completed (${production.completionPercent}%)`],
   ];
 
   return (
     <>
-      <div className="page-head"><div><h2>Production</h2><p className="text-muted mb-0">Cutting, stitching and work in progress</p></div></div>
-      <Tabs />
+      <div className="page-head">
+        <div><h2>Production Monitoring</h2><p className="text-muted mb-0">Live counts &amp; completion % computed via 8086 Assembly ({production.asm.instructionsExecuted} instructions)</p></div>
+      </div>
+      <Tabs role={user?.role} />
       <div className="row g-3 mb-4">
         {stats.map(([icon, value, label]) => <div key={label} className="col-6 col-lg-3"><StatCard icon={icon} value={value} label={label} /></div>)}
       </div>
@@ -44,8 +54,8 @@ export function ProductionOverview() {
         {wip.map((o) => (
           <div key={o.id} className="mb-4">
             <div className="d-flex justify-content-between flex-wrap">
-              <div><Link to={`/Orders/Details/${o.id}`} className="fw-semibold">{o.orderNumber}</Link> - {customerName(o.customerId)} ({o.garmentType})</div>
-              <div className="small text-muted">Tailor: {o.assignedTailor ?? 'Unassigned'} &middot; Deadline {dayMonth(o.deliveryDate)} <DueBadge overdue={isOverdue(o)} /></div>
+              <div><Link to={`/Orders/Details/${o.id}`} className="fw-semibold">{o.orderNumber}</Link> - {o.customer?.name} ({o.garmentType})</div>
+              <div className="small text-muted">Tailor: {o.tailor?.name ?? 'Unassigned'} &middot; Deadline {dayMonth(o.deliveryDate)} {o.deliveryDate < today() && <span className="badge text-bg-danger ms-1">Overdue</span>}</div>
             </div>
             <OrderTimeline order={o} />
           </div>
@@ -54,48 +64,134 @@ export function ProductionOverview() {
       </div></div>
       <div className="row g-3">
         <div className="col-lg-6"><div className="card h-100"><div className="card-header">Production Deadlines</div><div className="card-body">
-          {all.filter((o) => o.status !== 'Delivered').sort(byDeadline).slice(0, 6).map((o) => <div key={o.id} className="queue-item"><div><strong>{o.orderNumber}</strong> <span className="small text-muted">{o.garmentType}</span></div><div className="text-end"><div className="small">{dayMonth(o.deliveryDate)}</div><StatusBadge status={o.status} /></div></div>)}
+          {orders.filter((o) => !['Delivered', 'Completed', 'Rejected'].includes(o.status)).slice(0, 6).map((o) => (
+            <div key={o.id} className="queue-item"><div><strong>{o.orderNumber}</strong> <span className="small text-muted">{o.garmentType}</span></div><div className="text-end"><div className="small">{dayMonth(o.deliveryDate)}</div><StatusBadge status={o.status} /></div></div>
+          ))}
         </div></div></div>
-        <div className="col-lg-6"><div className="card h-100"><div className="card-header">Completed Work</div><div className="card-body">
-          {done.slice(0, 6).map((o) => <div key={o.id} className="queue-item"><div><strong>{o.orderNumber}</strong> <span className="small text-muted">{customerName(o.customerId)}</span></div><StatusBadge status={o.status} /></div>)}
+        <div className="col-lg-6"><div className="card h-100"><div className="card-header">Completed / Ready</div><div className="card-body">
+          {done.slice(0, 6).map((o) => <div key={o.id} className="queue-item"><div><strong>{o.orderNumber}</strong> <span className="small text-muted">{o.customer?.name}</span></div><StatusBadge status={o.status} /></div>)}
+          {!done.length && <p className="text-muted mb-0">No completed orders yet.</p>}
         </div></div></div>
       </div>
     </>
   );
 }
 
-export function ProductionQueue({ type }) {
-  useTitle(`${type} Queue`);
-  const { db, api, applyServerState, refreshAsm, customerName, isOverdue, isDue48 } = useStore();
-  const confirm = useConfirm();
+export function TailorAssignment() {
+  useTitle('Tailor Assignment');
+  const { api, loadNotifications } = useStore();
   const flash = useFlash();
-  const statuses = type === 'Cutting' ? ['Confirmed', 'Cutting'] : ['Stitching'];
-  const queue = db.orders.filter((o) => statuses.includes(o.status)).sort(byDeadline);
+  const [orders, setOrders] = useState(null);
+  const [tailors, setTailors] = useState([]);
+  const [picked, setPicked] = useState({});
+  const [err, setErr] = useState('');
 
-  const advance = (o) => confirm(`Move ${o.orderNumber} to the next stage?`, async () => {
+  const load = async () => {
     try {
-      const res = await api.advanceProduction(o.id);
-      applyServerState(res);
-      refreshAsm();
-      flash(`/Production/${type}`, `${o.orderNumber} moved to ${res.order.status}.`);
-    } catch (err) {
-      flash(`/Production/${type}`, null, err.message);
-    }
-  });
+      const [oRes, tRes] = await Promise.all([api.listOrders(), api.listTailors()]);
+      setOrders(oRes.orders.filter((o) => !['Rejected', 'Delivered', 'Completed'].includes(o.status)));
+      setTailors(tRes.tailors.filter((t) => t.isActive));
+    } catch (e) { setErr(e.message); }
+  };
+  useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const assign = async (order) => {
+    const tailorId = picked[order.id] || order.assignedTailorId;
+    if (!tailorId) { setErr('Please select a tailor first.'); return; }
+    try {
+      await api.assignTailor(order.id, { tailorId });
+      await load();
+      loadNotifications();
+      flash('/Production/Assignment', `${order.orderNumber} assigned successfully.`);
+    } catch (e) { setErr(e.message); }
+  };
+
+  if (err && !orders) return <ErrorAlert error={err} />;
+  if (!orders) return <Loading />;
 
   return (
     <>
-      <div className="page-head"><div><h2>{type} Queue</h2><p className="text-muted mb-0">Orders sorted by delivery deadline</p></div></div>
-      <Tabs />
+      <div className="page-head"><div><h2>Tailor Assignment</h2><p className="text-muted mb-0">Assign approved orders to available active tailors</p></div></div>
+      <Tabs role="Admin" />
+      <ErrorAlert error={err} />
       <div className="card"><div className="table-responsive"><table className="table table-hover">
-        <thead><tr><th>Order</th><th>Customer</th><th>Garment</th><th>Tailor</th><th>Deadline</th><th>Status</th><th className="text-end">Action</th></tr></thead><tbody>
-          {queue.map((o) => (
-            <tr key={o.id}><td><Link to={`/Orders/Details/${o.id}`} className="fw-semibold">{o.orderNumber}</Link></td><td>{customerName(o.customerId)}</td><td>{o.garmentType}</td><td>{o.assignedTailor ?? 'Unassigned'}</td>
-              <td>{fmtDate(o.deliveryDate)} <DueBadge overdue={isOverdue(o)} due48={isDue48(o)} /></td>
+        <thead><tr><th>Order</th><th>Customer</th><th>Garment</th><th>Deadline</th><th>Status</th><th>Tailor</th><th className="text-end">Action</th></tr></thead>
+        <tbody>
+          {orders.map((o) => (
+            <tr key={o.id}>
+              <td><Link to={`/Orders/Details/${o.id}`} className="fw-semibold">{o.orderNumber}</Link></td>
+              <td>{o.customer?.name}</td>
+              <td>{o.garmentType}</td>
+              <td>{fmtDate(o.deliveryDate)}</td>
               <td><StatusBadge status={o.status} /></td>
-              <td className="text-end"><button type="button" className="btn btn-sm btn-gold" onClick={() => advance(o)}><i className="bi bi-arrow-right-circle me-1" />{o.status === 'Confirmed' ? 'Start Cutting' : o.status === 'Cutting' ? 'Done - to Stitching' : 'Done - to Fitting'}</button></td></tr>
+              <td style={{ minWidth: 200 }}>
+                <select className="form-select form-select-sm" value={picked[o.id] ?? (o.assignedTailorId || '')} onChange={(e) => setPicked({ ...picked, [o.id]: e.target.value })}>
+                  <option value="">Select tailor</option>
+                  {tailors.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.activeWorkload} active)</option>)}
+                </select>
+              </td>
+              <td className="text-end"><button type="button" className="btn btn-sm btn-gold" onClick={() => assign(o)}>Assign</button></td>
+            </tr>
           ))}
-          {!queue.length && <tr className="empty-row"><td colSpan="7">Queue is empty.</td></tr>}
+          {!orders.length && <tr className="empty-row"><td colSpan="7">No orders awaiting assignment.</td></tr>}
+        </tbody></table></div></div>
+    </>
+  );
+}
+
+export function ProductionStatusQueue() {
+  useTitle('Order Status');
+  const { api, user, loadNotifications } = useStore();
+  const flash = useFlash();
+  const [orders, setOrders] = useState(null);
+  const [err, setErr] = useState('');
+
+  const load = () => api.productionSummary().then((r) => setOrders(r.orders)).catch((e) => setErr(e.message));
+  useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const advance = async (o, nextStatus) => {
+    try {
+      await api.updateOrderStatus(o.id, { status: nextStatus, note: `Updated by ${user.name}` });
+      await load();
+      loadNotifications();
+      flash('/Production/Status', `${o.orderNumber} moved to ${nextStatus}.`);
+    } catch (e) { setErr(e.message); }
+  };
+
+  if (err && !orders) return <ErrorAlert error={err} />;
+  if (!orders) return <Loading />;
+
+  const active = orders.filter((o) => !['Rejected', 'Completed'].includes(o.status));
+
+  return (
+    <>
+      <div className="page-head"><div><h2>Order Status Queue</h2><p className="text-muted mb-0">Controlled production workflow transitions</p></div></div>
+      <Tabs role={user?.role} />
+      <ErrorAlert error={err} />
+      <div className="card"><div className="table-responsive"><table className="table table-hover">
+        <thead><tr><th>Order</th><th>Customer</th><th>Garment</th><th>Deadline</th><th>Status</th><th className="text-end">Next Step</th></tr></thead>
+        <tbody>
+          {active.map((o) => {
+            const nexts = TAILOR_NEXT[o.status] || (user?.role === 'Admin' && o.status === 'Ready for Delivery' ? ['Delivered'] : user?.role === 'Admin' && o.status === 'Delivered' ? ['Completed'] : []);
+            return (
+              <tr key={o.id}>
+                <td><Link to={`/Orders/Details/${o.id}`} className="fw-semibold">{o.orderNumber}</Link></td>
+                <td>{o.customer?.name}</td>
+                <td>{o.garmentType}</td>
+                <td>{fmtDate(o.deliveryDate)}</td>
+                <td><StatusBadge status={o.status} /></td>
+                <td className="text-end text-nowrap">
+                  {nexts.map((st) => (
+                    <button key={st} type="button" className="btn btn-sm btn-gold ms-1" onClick={() => advance(o, st)}>
+                      <i className="bi bi-arrow-right-circle me-1" />{st}
+                    </button>
+                  ))}
+                  {!nexts.length && <Link className="btn btn-sm btn-light" to={`/Orders/Details/${o.id}`}>View</Link>}
+                </td>
+              </tr>
+            );
+          })}
+          {!active.length && <tr className="empty-row"><td colSpan="6">No active orders in queue.</td></tr>}
         </tbody></table></div></div>
     </>
   );

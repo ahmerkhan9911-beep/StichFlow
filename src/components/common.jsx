@@ -1,32 +1,59 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { useStore } from '../store';
 import { statusClass, stageIndex, STAGES } from '../utils';
 
 export function useTitle(title) {
   useEffect(() => { document.title = `${title} - StitchFlow Pro`; }, [title]);
 }
 
-// Navigate with a one-off success / error banner
 export function useFlash() {
   const navigate = useNavigate();
   return (to, success, error) => navigate(to, { state: { success, error } });
 }
 
-export const StatusBadge = ({ status }) => <span className={`badge-status ${statusClass(status)}`}>{status}</span>;
+export const StatusBadge = ({ status }) => (
+  <span className={`badge-status ${statusClass(status)}`}>{status}</span>
+);
 
 export function DueBadge({ overdue, due48 }) {
-  if (overdue) return <span className="badge text-bg-danger">Overdue</span>;
-  return due48 ? <span className="badge text-bg-warning">48h</span> : null;
+  if (overdue) return <span className="badge text-bg-danger ms-1">Overdue</span>;
+  return due48 ? <span className="badge text-bg-warning ms-1">48h</span> : null;
+}
+
+export const Loading = ({ text = 'Loading...' }) => (
+  <div className="card"><div className="card-body text-center py-5 text-muted">
+    <div className="spinner-border spinner-border-sm me-2" role="status" />{text}
+  </div></div>
+);
+
+export const ErrorAlert = ({ error }) => (
+  error ? <div className="alert alert-danger"><i className="bi bi-exclamation-triangle me-2" />{error}</div> : null
+);
+
+export function ProtectedRoute({ roles, children }) {
+  const { user, authReady } = useStore();
+  if (!authReady) return <div className="p-5 text-center text-muted">Checking session...</div>;
+  if (!user) return <Navigate to="/Account/Login" replace />;
+  if (roles && !roles.includes(user.role)) return <Navigate to="/" replace />;
+  return children;
 }
 
 export function OrderTimeline({ order }) {
+  if (order.status === 'Rejected') {
+    return (
+      <div className="alert-card danger mb-0">
+        <div><strong>Order Rejected</strong>{order.rejectionReason ? ` — ${order.rejectionReason}` : ''}</div>
+      </div>
+    );
+  }
   const idx = stageIndex(order.status);
   return (
     <div className="stage-timeline">
       {STAGES.map((s, i) => (
         <div key={s} className={`stage ${i < idx ? 'done' : i === idx ? 'current' : ''}`}>
           <div className="dot">{i < idx ? <i className="bi bi-check-lg" /> : i + 1}</div>
-          <span>{s}</span>
+          <span>{s === 'Ready for Delivery' ? 'Ready' : s}</span>
         </div>
       ))}
     </div>

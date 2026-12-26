@@ -110,33 +110,54 @@ test('measurements.asm: signed quarter-inch diffs (SUB/NEG/JG/JL/JE)', () => {
   assert.strictEqual(r.decreasedCount, 1);
 });
 
-test('production.asm: LOOP counting and completion %', () => {
-  const db = readDb();
-  const r = asm.calcProduction(db.orders);
-  assert.strictEqual(r.totalOrders, 10);
-  assert.strictEqual(r.cuttingQueue, 2); // Confirmed(4) + Cutting(3)
-  assert.strictEqual(r.stitchingQueue, 1); // Stitching(1)
-  assert.strictEqual(r.wipCount, 4); // Stitching(1), Fitting(2), Cutting(3), Alteration(9)
-  assert.strictEqual(r.completedWork, 4); // Ready(5) + Delivered(6,8,10)
-  assert.strictEqual(r.deliveredCount, 3);
-  assert.strictEqual(r.pendingOrders, 7);
-  assert.strictEqual(r.completionPercent, 40);
+test('production.asm: LOOP counting and completion % (12-status workflow)', () => {
+  const orders = [
+    { status: 'Pending' },
+    { status: 'Approved' },
+    { status: 'Rejected' },
+    { status: 'Assigned' },
+    { status: 'Measurements Review' },
+    { status: 'Cutting' },
+    { status: 'Stitching' },
+    { status: 'Fitting' },
+    { status: 'Quality Check' },
+    { status: 'Ready for Delivery' },
+    { status: 'Delivered' },
+    { status: 'Completed' },
+  ];
+  const r = asm.calcProduction(orders);
+  assert.strictEqual(r.totalOrders, 12);
+  assert.strictEqual(r.cuttingQueue, 3); // Assigned, Measurements Review, Cutting
+  assert.strictEqual(r.stitchingQueue, 1);
+  assert.strictEqual(r.fittingQueue, 2); // Fitting, Quality Check
+  assert.strictEqual(r.wipCount, 4); // Cutting..Quality Check
+  assert.strictEqual(r.readyCount, 1);
+  assert.strictEqual(r.completedWork, 3); // Ready, Delivered, Completed
+  assert.strictEqual(r.deliveredCount, 2); // Delivered, Completed
+  assert.strictEqual(r.pendingOrders, 9); // 11 active - 2 delivered/completed
 });
 
-test('reports.asm: 32-bit revenue (>130k!) & status histogram', () => {
-  const db = readDb();
-  const r = asm.calcReports(db);
-  const expectedRev = db.payments.reduce((a, p) => a + p.amount, 0);
-  const expectedVal = db.orders.reduce((a, o) => a + o.totalAmount, 0);
-  assert.strictEqual(r.totalCustomers, 8);
-  assert.strictEqual(r.totalOrders, 10);
-  assert.strictEqual(r.pendingOrders, 7);
-  assert.strictEqual(r.completedOrders, 3);
-  assert.strictEqual(r.totalRevenue, expectedRev);
-  assert.strictEqual(r.totalOrderValue, expectedVal);
-  assert.strictEqual(r.outstandingBalance, expectedVal - expectedRev);
-  assert.strictEqual(r.statusCounts.Delivered, 3);
+test('reports.asm: 32-bit revenue (>130k!) & 12-status histogram', () => {
+  const orders = [
+    { totalAmount: 65000, status: 'Stitching', deliveryDate: daysFromToday(-1) },
+    { totalAmount: 85000, status: 'Delivered', deliveryDate: daysFromToday(-3) },
+    { totalAmount: 10000, status: 'Rejected', deliveryDate: daysFromToday(-2) },
+    { totalAmount: 20000, status: 'Pending', deliveryDate: daysFromToday(1) },
+  ];
+  const payments = [{ amount: 50000 }, { amount: 40000 }, { amount: 45000 }];
+  const r = asm.calcReports({ orders, payments, customersCount: 6 });
+  assert.strictEqual(r.totalCustomers, 6);
+  assert.strictEqual(r.totalOrders, 4);
+  assert.strictEqual(r.pendingOrders, 2); // excludes Rejected & Delivered
+  assert.strictEqual(r.completedOrders, 1);
+  assert.strictEqual(r.totalRevenue, 135000);
+  assert.strictEqual(r.totalOrderValue, 170000); // excludes Rejected
+  assert.strictEqual(r.outstandingBalance, 35000);
+  assert.strictEqual(r.statusCounts.Delivered, 1);
   assert.strictEqual(r.statusCounts.Stitching, 1);
+  assert.strictEqual(r.statusCounts.Rejected, 1);
+  assert.strictEqual(r.overdueOrders, 1);
+  assert.strictEqual(r.due48Orders, 1);
 });
 
 test('arithmetic.asm: ADD, ADC, SUB, SBB, INC, DEC, NEG, CMP, MUL, IMUL, DIV, IDIV', () => {

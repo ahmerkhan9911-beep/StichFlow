@@ -1,8 +1,12 @@
 #fasm#
 ; StitchFlow Pro - Dashboard & Reports Aggregation Module (8086 Assembly)
+; 12-status workflow:
+;   0=Pending, 1=Approved, 2=Rejected, 3=Assigned, 4=Measurements Review,
+;   5=Cutting, 6=Stitching, 7=Fitting, 8=Quality Check,
+;   9=Ready for Delivery, 10=Delivered, 11=Completed
 ; Computes 32-bit total revenue (ADD/ADC), 32-bit total order value (ADD/ADC),
-; 32-bit outstanding balance (SUB/SBB), order status histogram (8 statuses),
-; pending/completed/overdue/due48/today's deliveries counts using real 8086 code!
+; 32-bit outstanding balance (SUB/SBB), 12-status histogram,
+; pending/completed/overdue/due48/today's deliveries counts on real 8086 code!
 use16
 org 100h
 JMP start
@@ -31,7 +35,7 @@ comp_cnt    DW 0
 over_cnt    DW 0
 due48_cnt   DW 0
 today_cnt   DW 0
-status_hist DW 8 DUP(0)
+status_hist DW 12 DUP(0)
 
 lbl_cust    DB 'totalCustomers=$'
 lbl_ord     DB 'totalOrders=$'
@@ -69,15 +73,9 @@ rev_done:
     JCXZ ord_done
     XOR BX, BX          ; word offset (0, 2, 4...)
 ord_loop:
-    ; Total order value (ADD/ADC)
-    MOV AX, [ord_lo + BX]
-    ADD [val_lo], AX
-    MOV AX, [ord_hi + BX]
-    ADC [val_hi], AX
-
     ; Status histogram (status_hist[status]++)
     MOV SI, [ord_status + BX]
-    CMP SI, 7
+    CMP SI, 11
     JA  skip_hist
     PUSH BX
     MOV BX, SI
@@ -85,9 +83,19 @@ ord_loop:
     INC word [status_hist + BX]
     POP BX
 skip_hist:
-    ; Delivered(7) vs Pending(!=7)
-    CMP SI, 7
-    JE  is_completed
+    ; Skip Rejected(2) from order value / pending / overdue totals
+    CMP SI, 2
+    JE  next_order
+
+    ; Total order value (ADD/ADC)
+    MOV AX, [ord_lo + BX]
+    ADD [val_lo], AX
+    MOV AX, [ord_hi + BX]
+    ADC [val_hi], AX
+
+    ; Delivered(10) or Completed(11)
+    CMP SI, 10
+    JAE is_completed
     INC word [pending_cnt]
 
     ; Deadline comparisons against today_day
@@ -196,8 +204,8 @@ out_ok:
     CALL print_u32
     CALL print_newline
 
-    ; Print 8 status histogram counts
-    MOV CX, 8
+    ; Print 12 status histogram counts
+    MOV CX, 12
     XOR BX, BX
 hist_print:
     LEA DX, [lbl_s]

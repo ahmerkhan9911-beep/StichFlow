@@ -1,8 +1,10 @@
 #fasm#
 ; StitchFlow Pro - Production Counting & Progress Module (8086 Assembly)
-; Status codes: 0=Pending, 1=Confirmed, 2=Cutting, 3=Stitching,
-;               4=Fitting, 5=Alteration, 6=Ready, 7=Delivered
-; Uses: LOOP, JCXZ, LODSW, CMP, JE/JNE, MUL/DIV, INC, CALL/RET, INT 21H
+; 12-status workflow:
+;   0=Pending, 1=Approved, 2=Rejected, 3=Assigned, 4=Measurements Review,
+;   5=Cutting, 6=Stitching, 7=Fitting, 8=Quality Check,
+;   9=Ready for Delivery, 10=Delivered, 11=Completed
+; Uses: LOOP, JCXZ, LODSW, CMP, JE/JNE/JB/JA, MUL/DIV, INC, CALL/RET, INT 21H
 use16
 org 100h
 JMP start
@@ -10,17 +12,22 @@ JMP start
 order_count DW {{ORDER_COUNT}}
 statuses    DW {{STATUS_LIST}}
 
-cnt_cutting DW 0    ; Confirmed(1) or Cutting(2)
-cnt_stitch  DW 0    ; Stitching(3)
-cnt_wip     DW 0    ; Cutting(2), Stitching(3), Fitting(4), Alteration(5)
-cnt_done    DW 0    ; Ready(6), Delivered(7)
-cnt_pending DW 0    ; status != Delivered(7)
-cnt_deliv   DW 0    ; status == Delivered(7)
+cnt_cutting DW 0    ; Assigned(3), Measurements Review(4), Cutting(5)
+cnt_stitch  DW 0    ; Stitching(6)
+cnt_fitting DW 0    ; Fitting(7), Quality Check(8)
+cnt_wip     DW 0    ; Cutting(5)..Quality Check(8)
+cnt_ready   DW 0    ; Ready for Delivery(9)
+cnt_done    DW 0    ; Ready(9), Delivered(10), Completed(11)
+cnt_pending DW 0    ; Active (not Rejected(2), Delivered(10), Completed(11))
+cnt_deliv   DW 0    ; Delivered(10) or Completed(11)
+cnt_active  DW 0    ; Total non-rejected orders
 
 lbl_total   DB 'totalOrders=$'
 lbl_cut     DB 'cuttingQueue=$'
 lbl_st      DB 'stitchingQueue=$'
+lbl_fit     DB 'fittingQueue=$'
 lbl_wip     DB 'wipCount=$'
+lbl_ready   DB 'readyCount=$'
 lbl_done    DB 'completedWork=$'
 lbl_deliv   DB 'deliveredCount=$'
 lbl_pend    DB 'pendingOrders=$'
@@ -34,38 +41,56 @@ start:
 
 prod_loop:
     LODSW               ; AX = status code, SI += 2
-    ; Cutting queue: Confirmed(1) or Cutting(2)
-    CMP AX, 1
-    JE  add_cut
+
+    ; Skip Rejected(2) from active totals
     CMP AX, 2
-    JE  add_cut
-    JMP check_st
-add_cut:
+    JE  next_ord
+    INC word [cnt_active]
+
+    ; Cutting queue: Assigned(3), Measurements Review(4), Cutting(5)
+    CMP AX, 3
+    JB  check_st
+    CMP AX, 5
+    JA  check_st
     INC word [cnt_cutting]
 
 check_st:
-    ; Stitching queue: Stitching(3)
-    CMP AX, 3
-    JNE check_wip
+    ; Stitching queue: Stitching(6)
+    CMP AX, 6
+    JNE check_fit
     INC word [cnt_stitch]
 
+check_fit:
+    ; Fitting / QC queue: Fitting(7), Quality Check(8)
+    CMP AX, 7
+    JB  check_wip
+    CMP AX, 8
+    JA  check_wip
+    INC word [cnt_fitting]
+
 check_wip:
-    ; Work in progress: Cutting(2)..Alteration(5)
-    CMP AX, 2
-    JB  check_done
+    ; Work in progress: Cutting(5)..Quality Check(8)
     CMP AX, 5
-    JA  check_done
+    JB  check_ready
+    CMP AX, 8
+    JA  check_ready
     INC word [cnt_wip]
 
+check_ready:
+    ; Ready for Delivery(9)
+    CMP AX, 9
+    JNE check_done
+    INC word [cnt_ready]
+
 check_done:
-    ; Completed work: Ready(6) or Delivered(7)
-    CMP AX, 6
+    ; Completed work: Ready(9), Delivered(10), Completed(11)
+    CMP AX, 9
     JB  check_deliv
     INC word [cnt_done]
 
 check_deliv:
-    CMP AX, 7
-    JE  is_deliv
+    CMP AX, 10
+    JAE is_deliv
     INC word [cnt_pending]
     JMP next_ord
 is_deliv:
@@ -93,9 +118,21 @@ done_loop:
     CALL print_u16
     CALL print_newline
 
+    LEA DX, [lbl_fit]
+    CALL print_str
+    MOV AX, [cnt_fitting]
+    CALL print_u16
+    CALL print_newline
+
     LEA DX, [lbl_wip]
     CALL print_str
     MOV AX, [cnt_wip]
+    CALL print_u16
+    CALL print_newline
+
+    LEA DX, [lbl_ready]
+    CALL print_str
+    MOV AX, [cnt_ready]
     CALL print_u16
     CALL print_newline
 
@@ -117,10 +154,10 @@ done_loop:
     CALL print_u16
     CALL print_newline
 
-    ; Completion % = (completedWork * 100) / totalOrders
+    ; Completion % = (completedWork * 100) / activeOrders
     LEA DX, [lbl_pct]
     CALL print_str
-    MOV CX, [order_count]
+    MOV CX, [cnt_active]
     CMP CX, 0
     JE  pct_zero
     MOV AX, [cnt_done]

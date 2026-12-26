@@ -14,13 +14,15 @@ adv_hi      DW {{ADV_HI}}
 bal_lo      DW 0
 bal_hi      DW 0
 valid_flag  DB 1
-status_code DW {{STATUS_CODE}}    ; 0=Pending..7=Delivered
+status_code DW {{STATUS_CODE}}    ; 0=Pending..10=Delivered, 11=Completed
 ord_day     DW {{ORD_DAY}}
 del_day     DW {{DEL_DAY}}
 today_day   DW {{TODAY_DAY}}
 
 target_st   DB '{{STATUS_STR}}'
 deliv_st    DB 'DELIVERED'
+compl_st    DB 'COMPLETED'
+rejec_st    DB 'REJECTED '
 st_len      EQU 9
 
 lbl_bal     DB 'balance=$'
@@ -121,13 +123,26 @@ print_pct:
     CALL print_u16
     CALL print_newline
 
-    ; 5) Compare status string against 'DELIVERED' using CMPSB + REPE
+    ; 5) Compare status string against 'DELIVERED', 'COMPLETED', 'REJECTED ' using CMPSB + REPE
     LEA SI, [target_st]
     LEA DI, [deliv_st]
     MOV CX, st_len
     REPE CMPSB
-    MOV BX, 0       ; BX = isDelivered (0/1)
+    MOV BX, 0       ; BX = isClosed (Delivered/Completed/Rejected)
+    JE  mark_closed
+
+    LEA SI, [target_st]
+    LEA DI, [compl_st]
+    MOV CX, st_len
+    REPE CMPSB
+    JE  mark_closed
+
+    LEA SI, [target_st]
+    LEA DI, [rejec_st]
+    MOV CX, st_len
+    REPE CMPSB
     JNE not_deliv
+mark_closed:
     MOV BX, 1
 not_deliv:
     LEA DX, [lbl_isdel]

@@ -1,33 +1,164 @@
 {
   "users": [
     {
+      "id": 1,
       "fullName": "Hamza Rafiq",
       "email": "admin@stitchflow.pk",
       "password": "Admin@123",
-      "role": "Admin"
+      "role": "Admin",
+      "phone": "0300-0000000",
+      "customerId": null,
+      "tailorId": null,
+      "isActive": true
     },
     {
-      "fullName": "Aysha Iftikhar",
-      "email": "manager@stitchflow.pk",
-      "password": "Manager@123",
-      "role": "Manager"
-    },
-    {
+      "id": 2,
       "fullName": "Master Rashid",
-      "email": "tailor@stitchflow.pk",
+      "email": "rashid@stitchflow.pk",
       "password": "Tailor@123",
-      "role": "Tailor"
+      "role": "Tailor",
+      "phone": "0301-1112233",
+      "customerId": null,
+      "tailorId": 1,
+      "isActive": true
     },
     {
-      "fullName": "Sara Front Desk",
-      "email": "reception@stitchflow.pk",
-      "password": "Desk@123",
-      "role": "Receptionist"
+      "id": 3,
+      "fullName": "Imran Khan",
+      "email": "imran@stitchflow.pk",
+      "password": "Tailor@123",
+      "role": "Tailor",
+      "phone": "0302-2223344",
+      "customerId": null,
+      "tailorId": 2,
+      "isActive": true
+    },
+    {
+      "id": 4,
+      "fullName": "Salman Butt",
+      "email": "salman@stitchflow.pk",
+      "password": "Tailor@123",
+      "role": "Tailor",
+      "phone": "0303-3334455",
+      "customerId": null,
+      "tailorId": 3,
+      "isActive": true
+    },
+    {
+      "id": 5,
+      "fullName": "Nadia Tariq",
+      "email": "nadia@stitchflow.pk",
+      "password": "Tailor@123",
+      "role": "Tailor",
+      "phone": "0304-4445566",
+      "customerId": null,
+      "tailorId": 4,
+      "isActive": true
+    },
+    {
+      "id": 6,
+      "fullName": "Ali Raza",
+      "email": "ali.raza@example.com",
+      "password": "Customer@123",
+      "role": "Customer",
+      "phone": "0300-1234567",
+      "customerId": 1,
+      "tailorId": null,
+      "isActive": true
+    },
+    {
+      "id": 7,
+      "fullName": "Fatima Noor",
+      "email": "fatima.noor@example.com",
+      "password": "Customer@123",
+      "role": "Customer",
+      "phone": "0321-7654321",
+      "customerId": 2,
+      "tailorId": null,
+      "isActive": true
+    },
+    {
+      "id": 8,
+      "fullName": "Usman Tariq",
+      "email": "usman.tariq@example.com",
+      "password": "Customer@123",
+      "role": "Customer",
+      "phone": "0333-9988776",
+      "customerId": 3,
+      "tailorId": null,
+      "isActive": true
+    },
+    {
+      "id": 9,
+      "fullName": "Sana Malik",
+      "email": "sana.malik@example.com",
+      "password": "Customer@123",
+      "role": "Customer",
+      "phone": "0345-1122334",
+      "customerId": 4,
+      "tailorId": null,
+      "isActive": true
+    },
+    {
+      "id": 10,
+      "fullName": "Bilal Ahmed",
+      "email": "bilal.ahmed@example.com",
+      "password": "Customer@123",
+      "role": "Customer",
+      "phone": "0301-5566778",
+      "customerId": 5,
+      "tailorId": null,
+      "isActive": true
+    },
+    {
+      "id": 11,
+      "fullName": "Hira Shahid",
+      "email": "hira.shahid@example.com",
+      "password": "Customer@123",
+      "role": "Customer",
+      "phone": "0312-4455667",
+      "customerId": 6,
+      "tailorId": null,
+      "isActive": true
+    },
+    {
+      "id": 12,
+      "fullName": "Zain Abbas",
+      "email": "zain.abbas@example.com",
+      "password": "Customer@123",
+      "role": "Customer",
+      "phone": "0322-8899001",
+      "customerId": 7,
+      "tailorId": null,
+      "isActive": true
+    },
+    {
+      "id": 13,
+      "fullName": "Maryam Khan",
+      "email": "maryam.khan@example.com",
+      "password": "Customer@123",
+      "role": "Customer",
+      "phone": "0310-2233445",
+      "customerId": 8,
+      "tailorId": null,
+      "isActive": true
+    },
+    {
+      "id": 14,
+      "fullName": "Junaid Saeed",
+      "email": "junaid@gmail.com",
+      "password": "Customer@123",
+      "role": "Customer",
+      "phone": "031245789076",
+      "customerId": 9,
+      "tailorId": null,
+      "isActive": true
     }
   ],
   "customers": [
     {
       "id": 1,
+      "userId": 6,
       "name": "Ali Raza",
       "phone": "0300-1234567",
       "email": "ali.raza@example.com",
@@ -37,6 +168,7 @@
     },
     {
       "id": 2,
+      "userId": 7,
       "name": "Fatima Noor",
       "phone": "0321-7654321",
       "email": "fatima.noor@example.com",
@@ -46,6 +178,7 @@
     },
     {
       "id": 3,
+      "userId": 8,
       "name": "Usman Tariq",
       "phone": "0333-9988776",
       "email": "usman.tariq@example.com",
@@ -55,6 +188,7 @@
     },
     {
       "id": 4,
+      "userId": 9,
       "name": "Sana Malik",
       "phone": "0345-1122334",
       "email": "sana.malik@example.com",
@@ -64,6 +198,7 @@
     },
     {
       "id": 5,
+      "userId": 10,
       "name": "Bilal Ahmed",
       "phone": "0301-5566778",
       "email": "bilal.ahmed@example.com",
@@ -73,6 +208,7 @@
     },
     {
       "id": 6,
+      "userId": 11,
       "name": "Hira Shahid",
       "phone": "0312-4455667",
       "email": "hira.shahid@example.com",
@@ -82,6 +218,7 @@
     },
     {
       "id": 7,
+      "userId": 12,
       "name": "Zain Abbas",
       "phone": "0322-8899001",
       "email": "zain.abbas@example.com",
@@ -91,6 +228,7 @@
     },
     {
       "id": 8,
+      "userId": 13,
       "name": "Maryam Khan",
       "phone": "0310-2233445",
       "email": "maryam.khan@example.com",
@@ -100,6 +238,7 @@
     },
     {
       "id": 9,
+      "userId": 14,
       "name": "Junaid Saeed",
       "phone": "031245789076",
       "email": "junaid@gmail.com",
@@ -108,113 +247,49 @@
       "notes": "stich my suit for eid"
     }
   ],
-  "measurements": [
+  "tailors": [
     {
       "id": 1,
-      "customerId": 1,
-      "garmentType": "Shalwar Kameez",
-      "measurementDate": "2026-06-06",
-      "version": 1,
-      "Shoulder": 18,
-      "Chest": 40,
-      "Waist": 34,
-      "Hips": 40,
-      "SleeveLength": 24,
-      "ShirtLength": 42,
-      "TrouserLength": 40,
-      "Neck": 15.5,
-      "Armhole": 20,
-      "customMeasurements": "",
-      "notes": "First measurement."
+      "userId": 2,
+      "name": "Master Rashid",
+      "phone": "0301-1112233",
+      "email": "rashid@stitchflow.pk",
+      "specialization": "Sherwani & Business Suits",
+      "experienceYears": 14,
+      "isActive": true,
+      "notes": ""
     },
     {
       "id": 2,
-      "customerId": 1,
-      "garmentType": "Shalwar Kameez",
-      "measurementDate": "2026-12-11",
-      "version": 2,
-      "Shoulder": 18.5,
-      "Chest": 41,
-      "Waist": 35.5,
-      "Hips": 41,
-      "SleeveLength": 24,
-      "ShirtLength": 42,
-      "TrouserLength": 40,
-      "Neck": 15.5,
-      "Armhole": 20.5,
-      "customMeasurements": "",
-      "notes": "Gained a little weight - waist updated."
+      "userId": 3,
+      "name": "Imran Khan",
+      "phone": "0302-2223344",
+      "email": "imran@stitchflow.pk",
+      "specialization": "Shalwar Kameez & Kurta",
+      "experienceYears": 8,
+      "isActive": true,
+      "notes": ""
     },
     {
       "id": 3,
-      "customerId": 2,
-      "garmentType": "Three-Piece Suit",
-      "measurementDate": "2026-07-26",
-      "version": 1,
-      "Shoulder": 15,
-      "Chest": 36,
-      "Waist": 30,
-      "Hips": 38,
-      "SleeveLength": 22,
-      "ShirtLength": 38,
-      "TrouserLength": 38,
-      "Neck": 13,
-      "Armhole": 17,
-      "customMeasurements": "",
+      "userId": 4,
+      "name": "Salman Butt",
+      "phone": "0303-3334455",
+      "email": "salman@stitchflow.pk",
+      "specialization": "Waistcoats & Formal Wear",
+      "experienceYears": 6,
+      "isActive": true,
       "notes": ""
     },
     {
       "id": 4,
-      "customerId": 3,
-      "garmentType": "Sherwani",
-      "measurementDate": "2026-09-24",
-      "version": 1,
-      "Shoulder": 19,
-      "Chest": 42,
-      "Waist": 36,
-      "Hips": 42,
-      "SleeveLength": 25,
-      "ShirtLength": 44,
-      "TrouserLength": 41,
-      "Neck": 16,
-      "Armhole": 21,
-      "customMeasurements": "",
-      "notes": "Wedding fit - slightly relaxed."
-    },
-    {
-      "id": 5,
-      "customerId": 4,
-      "garmentType": "Waistcoat",
-      "measurementDate": "2026-10-24",
-      "version": 1,
-      "Shoulder": 16,
-      "Chest": 37,
-      "Waist": 31,
-      "Hips": 39,
-      "SleeveLength": 0,
-      "ShirtLength": 25,
-      "TrouserLength": 0,
-      "Neck": 14,
-      "Armhole": 18,
-      "customMeasurements": "",
-      "notes": ""
-    },
-    {
-      "id": 6,
-      "customerId": 5,
-      "garmentType": "Business Suit",
-      "measurementDate": "2026-10-04",
-      "version": 1,
-      "Shoulder": 18,
-      "Chest": 41,
-      "Waist": 36,
-      "Hips": 41,
-      "SleeveLength": 25,
-      "ShirtLength": 30,
-      "TrouserLength": 42,
-      "Neck": 16,
-      "Armhole": 21,
-      "customMeasurements": "",
+      "userId": 5,
+      "name": "Nadia Tariq",
+      "phone": "0304-4445566",
+      "email": "nadia@stitchflow.pk",
+      "specialization": "Bridal & Ladies Suits",
+      "experienceYears": 10,
+      "isActive": true,
       "notes": ""
     }
   ],
@@ -226,9 +301,11 @@
       "fabric": "Wash & Wear",
       "color": "Off White",
       "colorHex": "#E9E2D3",
+      "price": 6500,
       "styleDescription": "Straight cut, collar with cuff buttons.",
       "specialInstructions": "Double stitched seams.",
-      "imageUrl": null
+      "imageUrl": null,
+      "isActive": true
     },
     {
       "id": 2,
@@ -237,9 +314,11 @@
       "fabric": "Lawn",
       "color": "Sage Green",
       "colorHex": "#8FA58B",
+      "price": 12000,
       "styleDescription": "Embroidered neckline with chiffon dupatta.",
       "specialInstructions": "Match thread to dupatta border.",
-      "imageUrl": null
+      "imageUrl": null,
+      "isActive": true
     },
     {
       "id": 3,
@@ -248,9 +327,11 @@
       "fabric": "Jamawar",
       "color": "Deep Maroon",
       "colorHex": "#6E1F2E",
+      "price": 45000,
       "styleDescription": "High collar, gold buttons, contrast piping.",
       "specialInstructions": "Lining in silk.",
-      "imageUrl": null
+      "imageUrl": null,
+      "isActive": true
     },
     {
       "id": 4,
@@ -259,9 +340,11 @@
       "fabric": "Wool Blend",
       "color": "Charcoal",
       "colorHex": "#3A3F4B",
+      "price": 8500,
       "styleDescription": "Five button, notch lapel.",
       "specialInstructions": "",
-      "imageUrl": null
+      "imageUrl": null,
+      "isActive": true
     },
     {
       "id": 5,
@@ -270,9 +353,11 @@
       "fabric": "Raw Silk",
       "color": "Rose Gold",
       "colorHex": "#C98F86",
+      "price": 55000,
       "styleDescription": "Heavy zardozi work, flared skirt.",
       "specialInstructions": "Two fittings required.",
-      "imageUrl": null
+      "imageUrl": null,
+      "isActive": true
     },
     {
       "id": 6,
@@ -281,9 +366,11 @@
       "fabric": "Italian Wool",
       "color": "Navy",
       "colorHex": "#18243A",
+      "price": 28000,
       "styleDescription": "Two-button slim fit jacket and tapered trouser.",
       "specialInstructions": "Peak lapel.",
-      "imageUrl": null
+      "imageUrl": null,
+      "isActive": true
     }
   ],
   "orders": [
@@ -293,13 +380,55 @@
       "customerId": 1,
       "garmentType": "Shalwar Kameez",
       "designId": 1,
+      "measurementId": 2,
+      "measurementMethod": "Existing",
+      "assignedTailorId": 2,
+      "customization": "Collar extra stiffening",
       "orderDate": "2026-12-11",
-      "deliveryDate": "2026-12-22",
+      "deliveryDate": "2026-12-25",
       "totalAmount": 6500,
       "advancePayment": 3000,
       "status": "Stitching",
-      "assignedTailor": "Imran",
-      "specialInstructions": "Collar needs extra stiffening."
+      "specialInstructions": "Collar needs extra stiffening.",
+      "rejectionReason": "",
+      "statusHistory": [
+        {
+          "previousStatus": "",
+          "newStatus": "Pending",
+          "updatedBy": 6,
+          "updatedByName": "Ali Raza",
+          "updatedByRole": "Customer",
+          "note": "Order placed",
+          "at": "2026-12-26T14:42:35.952Z"
+        },
+        {
+          "previousStatus": "Pending",
+          "newStatus": "Approved",
+          "updatedBy": 1,
+          "updatedByName": "Hamza Rafiq",
+          "updatedByRole": "Admin",
+          "note": "",
+          "at": "2026-12-26T14:42:35.952Z"
+        },
+        {
+          "previousStatus": "Approved",
+          "newStatus": "Assigned",
+          "updatedBy": 1,
+          "updatedByName": "Hamza Rafiq",
+          "updatedByRole": "Admin",
+          "note": "Assigned to Imran Khan",
+          "at": "2026-12-26T14:42:35.952Z"
+        },
+        {
+          "previousStatus": "Assigned",
+          "newStatus": "Stitching",
+          "updatedBy": 3,
+          "updatedByName": "Imran Khan",
+          "updatedByRole": "Tailor",
+          "note": "Stitching started",
+          "at": "2026-12-26T14:42:35.952Z"
+        }
+      ]
     },
     {
       "id": 2,
@@ -307,13 +436,55 @@
       "customerId": 2,
       "garmentType": "Three-Piece Suit",
       "designId": 2,
+      "measurementId": 3,
+      "measurementMethod": "New",
+      "assignedTailorId": 4,
+      "customization": "Match thread to dupatta",
       "orderDate": "2026-12-14",
-      "deliveryDate": "2026-12-24",
+      "deliveryDate": "2026-12-27",
       "totalAmount": 12000,
       "advancePayment": 6000,
       "status": "Fitting",
-      "assignedTailor": "Nadia",
-      "specialInstructions": "Trial scheduled tomorrow."
+      "specialInstructions": "Trial scheduled tomorrow.",
+      "rejectionReason": "",
+      "statusHistory": [
+        {
+          "previousStatus": "",
+          "newStatus": "Pending",
+          "updatedBy": 7,
+          "updatedByName": "Fatima Noor",
+          "updatedByRole": "Customer",
+          "note": "Order placed",
+          "at": "2026-12-26T14:42:35.952Z"
+        },
+        {
+          "previousStatus": "Pending",
+          "newStatus": "Approved",
+          "updatedBy": 1,
+          "updatedByName": "Hamza Rafiq",
+          "updatedByRole": "Admin",
+          "note": "",
+          "at": "2026-12-26T14:42:35.952Z"
+        },
+        {
+          "previousStatus": "Approved",
+          "newStatus": "Assigned",
+          "updatedBy": 1,
+          "updatedByName": "Hamza Rafiq",
+          "updatedByRole": "Admin",
+          "note": "Assigned to Nadia Tariq",
+          "at": "2026-12-26T14:42:35.952Z"
+        },
+        {
+          "previousStatus": "Assigned",
+          "newStatus": "Fitting",
+          "updatedBy": 5,
+          "updatedByName": "Nadia Tariq",
+          "updatedByRole": "Tailor",
+          "note": "Ready for fitting",
+          "at": "2026-12-26T14:42:35.952Z"
+        }
+      ]
     },
     {
       "id": 3,
@@ -321,13 +492,46 @@
       "customerId": 3,
       "garmentType": "Sherwani",
       "designId": 3,
+      "measurementId": 4,
+      "measurementMethod": "Existing",
+      "assignedTailorId": 1,
+      "customization": "Silk lining, gold buttons",
       "orderDate": "2026-12-03",
-      "deliveryDate": "2027-01-02",
+      "deliveryDate": "2027-01-05",
       "totalAmount": 45000,
       "advancePayment": 20000,
       "status": "Cutting",
-      "assignedTailor": "Master Rashid",
-      "specialInstructions": "Wedding on the 25th."
+      "specialInstructions": "Wedding on the 25th.",
+      "rejectionReason": "",
+      "statusHistory": [
+        {
+          "previousStatus": "",
+          "newStatus": "Pending",
+          "updatedBy": 8,
+          "updatedByName": "Usman Tariq",
+          "updatedByRole": "Customer",
+          "note": "Order placed",
+          "at": "2026-12-26T14:42:35.952Z"
+        },
+        {
+          "previousStatus": "Pending",
+          "newStatus": "Assigned",
+          "updatedBy": 1,
+          "updatedByName": "Hamza Rafiq",
+          "updatedByRole": "Admin",
+          "note": "Assigned to Master Rashid",
+          "at": "2026-12-26T14:42:35.952Z"
+        },
+        {
+          "previousStatus": "Assigned",
+          "newStatus": "Cutting",
+          "updatedBy": 2,
+          "updatedByName": "Master Rashid",
+          "updatedByRole": "Tailor",
+          "note": "Cutting started",
+          "at": "2026-12-26T14:42:35.952Z"
+        }
+      ]
     },
     {
       "id": 4,
@@ -335,13 +539,46 @@
       "customerId": 4,
       "garmentType": "Waistcoat",
       "designId": 4,
+      "measurementId": 5,
+      "measurementMethod": "New",
+      "assignedTailorId": 3,
+      "customization": "Notch lapel",
       "orderDate": "2026-12-17",
-      "deliveryDate": "2026-12-28",
+      "deliveryDate": "2026-12-31",
       "totalAmount": 8500,
       "advancePayment": 4000,
-      "status": "Confirmed",
-      "assignedTailor": "Salman",
-      "specialInstructions": ""
+      "status": "Assigned",
+      "specialInstructions": "",
+      "rejectionReason": "",
+      "statusHistory": [
+        {
+          "previousStatus": "",
+          "newStatus": "Pending",
+          "updatedBy": 9,
+          "updatedByName": "Sana Malik",
+          "updatedByRole": "Customer",
+          "note": "Order placed",
+          "at": "2026-12-26T14:42:35.952Z"
+        },
+        {
+          "previousStatus": "Pending",
+          "newStatus": "Approved",
+          "updatedBy": 1,
+          "updatedByName": "Hamza Rafiq",
+          "updatedByRole": "Admin",
+          "note": "",
+          "at": "2026-12-26T14:42:35.952Z"
+        },
+        {
+          "previousStatus": "Approved",
+          "newStatus": "Assigned",
+          "updatedBy": 1,
+          "updatedByName": "Hamza Rafiq",
+          "updatedByRole": "Admin",
+          "note": "Assigned to Salman Butt",
+          "at": "2026-12-26T14:42:35.952Z"
+        }
+      ]
     },
     {
       "id": 5,
@@ -349,13 +586,37 @@
       "customerId": 5,
       "garmentType": "Business Suit",
       "designId": 6,
+      "measurementId": 6,
+      "measurementMethod": "Existing",
+      "assignedTailorId": 1,
+      "customization": "Peak lapel",
       "orderDate": "2026-12-08",
-      "deliveryDate": "2026-12-23",
+      "deliveryDate": "2026-12-26",
       "totalAmount": 28000,
       "advancePayment": 15000,
-      "status": "Ready",
-      "assignedTailor": "Master Rashid",
-      "specialInstructions": "Deliver before noon."
+      "status": "Ready for Delivery",
+      "specialInstructions": "Deliver before noon.",
+      "rejectionReason": "",
+      "statusHistory": [
+        {
+          "previousStatus": "",
+          "newStatus": "Pending",
+          "updatedBy": 10,
+          "updatedByName": "Bilal Ahmed",
+          "updatedByRole": "Customer",
+          "note": "Order placed",
+          "at": "2026-12-26T14:42:35.953Z"
+        },
+        {
+          "previousStatus": "Quality Check",
+          "newStatus": "Ready for Delivery",
+          "updatedBy": 2,
+          "updatedByName": "Master Rashid",
+          "updatedByRole": "Tailor",
+          "note": "QC passed",
+          "at": "2026-12-26T14:42:35.953Z"
+        }
+      ]
     },
     {
       "id": 6,
@@ -363,13 +624,37 @@
       "customerId": 6,
       "garmentType": "Lehenga",
       "designId": 5,
+      "measurementId": null,
+      "measurementMethod": "New",
+      "assignedTailorId": 4,
+      "customization": "Heavy zardozi border",
       "orderDate": "2026-11-28",
-      "deliveryDate": "2026-12-20",
+      "deliveryDate": "2026-12-23",
       "totalAmount": 55000,
       "advancePayment": 25000,
-      "status": "Delivered",
-      "assignedTailor": "Nadia",
-      "specialInstructions": ""
+      "status": "Completed",
+      "specialInstructions": "",
+      "rejectionReason": "",
+      "statusHistory": [
+        {
+          "previousStatus": "",
+          "newStatus": "Pending",
+          "updatedBy": 11,
+          "updatedByName": "Hira Shahid",
+          "updatedByRole": "Customer",
+          "note": "Order placed",
+          "at": "2026-12-26T14:42:35.953Z"
+        },
+        {
+          "previousStatus": "Delivered",
+          "newStatus": "Completed",
+          "updatedBy": 1,
+          "updatedByName": "Hamza Rafiq",
+          "updatedByRole": "Admin",
+          "note": "Completed",
+          "at": "2026-12-26T14:42:35.953Z"
+        }
+      ]
     },
     {
       "id": 7,
@@ -377,13 +662,28 @@
       "customerId": 7,
       "garmentType": "Kurta",
       "designId": 1,
+      "measurementId": null,
+      "measurementMethod": "New",
+      "assignedTailorId": null,
+      "customization": "Standard fit",
       "orderDate": "2026-12-20",
-      "deliveryDate": "2026-12-30",
+      "deliveryDate": "2027-01-02",
       "totalAmount": 4500,
       "advancePayment": 1500,
       "status": "Pending",
-      "assignedTailor": null,
-      "specialInstructions": ""
+      "specialInstructions": "",
+      "rejectionReason": "",
+      "statusHistory": [
+        {
+          "previousStatus": "",
+          "newStatus": "Pending",
+          "updatedBy": 12,
+          "updatedByName": "Zain Abbas",
+          "updatedByRole": "Customer",
+          "note": "Awaiting approval",
+          "at": "2026-12-26T14:42:35.953Z"
+        }
+      ]
     },
     {
       "id": 8,
@@ -391,13 +691,37 @@
       "customerId": 8,
       "garmentType": "Shalwar Kameez",
       "designId": 1,
+      "measurementId": null,
+      "measurementMethod": "Existing",
+      "assignedTailorId": 2,
+      "customization": "Straight cut",
       "orderDate": "2026-12-05",
-      "deliveryDate": "2026-12-15",
+      "deliveryDate": "2026-12-18",
       "totalAmount": 7000,
       "advancePayment": 3000,
       "status": "Delivered",
-      "assignedTailor": "Imran",
-      "specialInstructions": ""
+      "specialInstructions": "",
+      "rejectionReason": "",
+      "statusHistory": [
+        {
+          "previousStatus": "",
+          "newStatus": "Pending",
+          "updatedBy": 13,
+          "updatedByName": "Maryam Khan",
+          "updatedByRole": "Customer",
+          "note": "Order placed",
+          "at": "2026-12-26T14:42:35.953Z"
+        },
+        {
+          "previousStatus": "Ready for Delivery",
+          "newStatus": "Delivered",
+          "updatedBy": 1,
+          "updatedByName": "Hamza Rafiq",
+          "updatedByRole": "Admin",
+          "note": "",
+          "at": "2026-12-26T14:42:35.953Z"
+        }
+      ]
     },
     {
       "id": 9,
@@ -405,13 +729,37 @@
       "customerId": 1,
       "garmentType": "Waistcoat",
       "designId": 4,
+      "measurementId": 2,
+      "measurementMethod": "Existing",
+      "assignedTailorId": 3,
+      "customization": "Waist loosened",
       "orderDate": "2026-12-13",
-      "deliveryDate": "2026-12-25",
+      "deliveryDate": "2026-12-28",
       "totalAmount": 9000,
       "advancePayment": 5000,
-      "status": "Alteration",
-      "assignedTailor": "Salman",
-      "specialInstructions": "Waist loosened after fitting."
+      "status": "Fitting",
+      "specialInstructions": "Waist loosened after fitting.",
+      "rejectionReason": "",
+      "statusHistory": [
+        {
+          "previousStatus": "",
+          "newStatus": "Pending",
+          "updatedBy": 6,
+          "updatedByName": "Ali Raza",
+          "updatedByRole": "Customer",
+          "note": "Order placed",
+          "at": "2026-12-26T14:42:35.953Z"
+        },
+        {
+          "previousStatus": "Stitching",
+          "newStatus": "Fitting",
+          "updatedBy": 4,
+          "updatedByName": "Salman Butt",
+          "updatedByRole": "Tailor",
+          "note": "Waist loosened",
+          "at": "2026-12-26T14:42:35.953Z"
+        }
+      ]
     },
     {
       "id": 10,
@@ -419,165 +767,375 @@
       "customerId": 2,
       "garmentType": "Kurta",
       "designId": 2,
+      "measurementId": 3,
+      "measurementMethod": "Existing",
+      "assignedTailorId": 2,
+      "customization": "Light embroidery",
       "orderDate": "2026-11-23",
-      "deliveryDate": "2026-12-08",
+      "deliveryDate": "2026-12-11",
       "totalAmount": 5000,
       "advancePayment": 2000,
       "status": "Delivered",
-      "assignedTailor": "Imran",
-      "specialInstructions": ""
+      "specialInstructions": "",
+      "rejectionReason": "",
+      "statusHistory": [
+        {
+          "previousStatus": "",
+          "newStatus": "Pending",
+          "updatedBy": 7,
+          "updatedByName": "Fatima Noor",
+          "updatedByRole": "Customer",
+          "note": "Order placed",
+          "at": "2026-12-26T14:42:35.953Z"
+        },
+        {
+          "previousStatus": "Ready for Delivery",
+          "newStatus": "Delivered",
+          "updatedBy": 1,
+          "updatedByName": "Hamza Rafiq",
+          "updatedByRole": "Admin",
+          "note": "",
+          "at": "2026-12-26T14:42:35.953Z"
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": 1,
+      "customerId": 1,
+      "garmentType": "Shalwar Kameez",
+      "measurementDate": "2026-06-06",
+      "version": 1,
+      "inputUnit": "in",
+      "Shoulder": 18,
+      "Chest": 40,
+      "Waist": 34,
+      "Hips": 40,
+      "SleeveLength": 24,
+      "ShirtLength": 42,
+      "TrouserLength": 40,
+      "Neck": 15.5,
+      "Armhole": 20,
+      "customMeasurements": "",
+      "notes": "First measurement.",
+      "createdBy": 6,
+      "verificationStatus": "Verified",
+      "clarificationNote": "",
+      "verifiedBy": 3,
+      "verifiedAt": "2026-06-07T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "customerId": 1,
+      "garmentType": "Shalwar Kameez",
+      "measurementDate": "2026-12-11",
+      "version": 2,
+      "inputUnit": "in",
+      "Shoulder": 18.5,
+      "Chest": 41,
+      "Waist": 35.5,
+      "Hips": 41,
+      "SleeveLength": 24,
+      "ShirtLength": 42,
+      "TrouserLength": 40,
+      "Neck": 15.5,
+      "Armhole": 20.5,
+      "customMeasurements": "",
+      "notes": "Gained a little weight - waist updated.",
+      "createdBy": 6,
+      "verificationStatus": "Verified",
+      "clarificationNote": "",
+      "verifiedBy": 3,
+      "verifiedAt": "2026-12-11T12:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "customerId": 2,
+      "garmentType": "Three-Piece Suit",
+      "measurementDate": "2026-07-26",
+      "version": 1,
+      "inputUnit": "in",
+      "Shoulder": 15,
+      "Chest": 36,
+      "Waist": 30,
+      "Hips": 38,
+      "SleeveLength": 22,
+      "ShirtLength": 38,
+      "TrouserLength": 38,
+      "Neck": 13,
+      "Armhole": 17,
+      "customMeasurements": "",
+      "notes": "",
+      "createdBy": 7,
+      "verificationStatus": "Pending",
+      "clarificationNote": "",
+      "verifiedBy": null,
+      "verifiedAt": null
+    },
+    {
+      "id": 4,
+      "customerId": 3,
+      "garmentType": "Sherwani",
+      "measurementDate": "2026-09-24",
+      "version": 1,
+      "inputUnit": "in",
+      "Shoulder": 19,
+      "Chest": 42,
+      "Waist": 36,
+      "Hips": 42,
+      "SleeveLength": 25,
+      "ShirtLength": 44,
+      "TrouserLength": 41,
+      "Neck": 16,
+      "Armhole": 21,
+      "customMeasurements": "",
+      "notes": "Wedding fit - slightly relaxed.",
+      "createdBy": 8,
+      "verificationStatus": "Verified",
+      "clarificationNote": "",
+      "verifiedBy": 2,
+      "verifiedAt": "2026-09-25T10:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "customerId": 4,
+      "garmentType": "Waistcoat",
+      "measurementDate": "2026-10-24",
+      "version": 1,
+      "inputUnit": "in",
+      "Shoulder": 16,
+      "Chest": 37,
+      "Waist": 31,
+      "Hips": 39,
+      "SleeveLength": 0,
+      "ShirtLength": 25,
+      "TrouserLength": 0,
+      "Neck": 14,
+      "Armhole": 18,
+      "customMeasurements": "",
+      "notes": "",
+      "createdBy": 9,
+      "verificationStatus": "Pending",
+      "clarificationNote": "",
+      "verifiedBy": null,
+      "verifiedAt": null
+    },
+    {
+      "id": 6,
+      "customerId": 5,
+      "garmentType": "Business Suit",
+      "measurementDate": "2026-10-04",
+      "version": 1,
+      "inputUnit": "in",
+      "Shoulder": 18,
+      "Chest": 41,
+      "Waist": 36,
+      "Hips": 41,
+      "SleeveLength": 25,
+      "ShirtLength": 30,
+      "TrouserLength": 42,
+      "Neck": 16,
+      "Armhole": 21,
+      "customMeasurements": "",
+      "notes": "",
+      "createdBy": 10,
+      "verificationStatus": "Verified",
+      "clarificationNote": "",
+      "verifiedBy": 2,
+      "verifiedAt": "2026-10-05T10:00:00.000Z"
     }
   ],
   "payments": [
     {
       "id": 1,
       "orderId": 1,
+      "customerId": 1,
       "amount": 3000,
       "method": "Cash",
       "paymentDate": "2026-12-11",
-      "note": "Advance"
+      "note": "Advance",
+      "recordedBy": 1
     },
     {
       "id": 2,
       "orderId": 2,
+      "customerId": 2,
       "amount": 6000,
       "method": "JazzCash",
       "paymentDate": "2026-12-14",
-      "note": "Advance"
+      "note": "Advance",
+      "recordedBy": 1
     },
     {
       "id": 3,
       "orderId": 3,
+      "customerId": 3,
       "amount": 20000,
       "method": "Bank Transfer",
       "paymentDate": "2026-12-03",
-      "note": "Advance"
+      "note": "Advance",
+      "recordedBy": 1
     },
     {
       "id": 4,
       "orderId": 4,
+      "customerId": 4,
       "amount": 4000,
       "method": "Cash",
       "paymentDate": "2026-12-17",
-      "note": "Advance"
+      "note": "Advance",
+      "recordedBy": 1
     },
     {
       "id": 5,
       "orderId": 5,
+      "customerId": 5,
       "amount": 15000,
       "method": "Card",
       "paymentDate": "2026-12-08",
-      "note": "Advance"
+      "note": "Advance",
+      "recordedBy": 1
     },
     {
       "id": 6,
       "orderId": 5,
+      "customerId": 5,
       "amount": 8000,
       "method": "Cash",
       "paymentDate": "2026-12-19",
-      "note": "Second installment"
+      "note": "Second installment",
+      "recordedBy": 1
     },
     {
       "id": 7,
       "orderId": 6,
+      "customerId": 6,
       "amount": 25000,
       "method": "Bank Transfer",
       "paymentDate": "2026-11-28",
-      "note": "Advance"
+      "note": "Advance",
+      "recordedBy": 1
     },
     {
       "id": 8,
       "orderId": 6,
+      "customerId": 6,
       "amount": 30000,
       "method": "Bank Transfer",
       "paymentDate": "2026-12-20",
-      "note": "Final payment"
+      "note": "Final payment",
+      "recordedBy": 1
     },
     {
       "id": 9,
       "orderId": 7,
+      "customerId": 7,
       "amount": 1500,
       "method": "Easypaisa",
       "paymentDate": "2026-12-20",
-      "note": "Advance"
+      "note": "Advance",
+      "recordedBy": 1
     },
     {
       "id": 10,
       "orderId": 8,
+      "customerId": 8,
       "amount": 3000,
       "method": "Cash",
       "paymentDate": "2026-12-05",
-      "note": "Advance"
+      "note": "Advance",
+      "recordedBy": 1
     },
     {
       "id": 11,
       "orderId": 8,
+      "customerId": 8,
       "amount": 4000,
       "method": "Cash",
       "paymentDate": "2026-12-15",
-      "note": "Final payment"
+      "note": "Final payment",
+      "recordedBy": 1
     },
     {
       "id": 12,
       "orderId": 9,
+      "customerId": 1,
       "amount": 5000,
       "method": "Cash",
       "paymentDate": "2026-12-13",
-      "note": "Advance"
+      "note": "Advance",
+      "recordedBy": 1
     },
     {
       "id": 13,
       "orderId": 10,
+      "customerId": 2,
       "amount": 2000,
       "method": "Cash",
       "paymentDate": "2026-11-23",
-      "note": "Advance"
+      "note": "Advance",
+      "recordedBy": 1
     },
     {
       "id": 14,
       "orderId": 10,
+      "customerId": 2,
       "amount": 3000,
       "method": "Cash",
       "paymentDate": "2026-12-08",
-      "note": "Final payment"
+      "note": "Final payment",
+      "recordedBy": 1
     }
   ],
-  "fitFixIssues": [
+  "notifications": [
     {
       "id": 1,
-      "orderId": 9,
-      "description": "Waistcoat too tight at waist.",
-      "originalMeasurement": "Waist 31 in",
-      "revisedMeasurement": "Waist 32.5 in",
-      "reason": "Customer fit preference",
-      "assignedTailor": "Salman",
-      "status": "In Progress",
-      "reportedOn": "2026-12-20",
-      "completedOn": null
+      "recipientUserId": null,
+      "recipientRole": "Admin",
+      "category": "New Order",
+      "level": "info",
+      "title": "New Order ORD-1007",
+      "message": "Zain Abbas placed a Kurta order awaiting approval.",
+      "link": "/Orders/Details/7",
+      "isRead": false,
+      "createdAt": "2026-12-26T14:42:35.953Z"
     },
     {
       "id": 2,
-      "orderId": 2,
-      "description": "Sleeves 1 inch too long.",
-      "originalMeasurement": "Sleeve 22 in",
-      "revisedMeasurement": "Sleeve 21 in",
-      "reason": "Stitching error",
-      "assignedTailor": "Nadia",
-      "status": "Reported",
-      "reportedOn": "2026-12-22",
-      "completedOn": null
+      "recipientUserId": 3,
+      "recipientRole": "Tailor",
+      "category": "Deadline",
+      "level": "warning",
+      "title": "Order ORD-1001 Overdue",
+      "message": "ORD-1001 (Shalwar Kameez) is past its delivery deadline.",
+      "link": "/Orders/Details/1",
+      "isRead": false,
+      "createdAt": "2026-12-26T14:42:35.953Z"
     },
     {
       "id": 3,
-      "orderId": 8,
-      "description": "Kameez length shortened.",
-      "originalMeasurement": "Length 42 in",
-      "revisedMeasurement": "Length 41 in",
-      "reason": "Customer request",
-      "assignedTailor": "Imran",
-      "status": "Completed",
-      "reportedOn": "2026-12-11",
-      "completedOn": "2026-12-13"
+      "recipientUserId": 10,
+      "recipientRole": "Customer",
+      "category": "Order Ready",
+      "level": "success",
+      "title": "ORD-1005 Ready for Delivery",
+      "message": "Your Business Suit passed quality check and is ready!",
+      "link": "/Orders/Details/5",
+      "isRead": false,
+      "createdAt": "2026-12-26T14:42:35.953Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "orderId": 6,
+      "customerId": 6,
+      "designId": 5,
+      "tailorId": 4,
+      "rating": 5,
+      "comment": "Exceptional bridal stitching and zardozi finishing!",
+      "createdAt": "2026-12-26T14:42:35.953Z"
     }
   ]
 }
